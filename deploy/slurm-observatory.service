@@ -1,0 +1,20 @@
+[Unit]
+Description=Slurm Observatory
+After=network-online.target
+
+[Service]
+Type=simple
+# Replace with your actual checkout path.
+WorkingDirectory=%h/slurm-observatory
+ExecStart=/usr/bin/python3 %h/slurm-observatory/server.py
+Environment=DASHBOARD_BACKEND=hub
+Environment=DASHBOARD_CLUSTERS=klone,tillicum
+Environment=DASHBOARD_GROUP=YOUR_SLURM_ACCOUNT
+Environment=DASHBOARD_BIND=127.0.0.1
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target
